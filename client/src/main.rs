@@ -1,15 +1,25 @@
 use anyhow::Context;
 use crossterm::event::{Event, KeyCode, KeyModifiers};
 use futures::StreamExt;
+use matrix_api::client::HttpClient as MatrixApiClient;
 use ratatui::{DefaultTerminal, Frame};
+use reqwest::Client;
 use tracing::info;
-// use synapse::client;
 
 struct App {
     state: String,
+    api_client: MatrixApiClient,
 }
 
 impl App {
+    pub async fn _get_rooms(&self) -> anyhow::Result<Vec<String>> {
+        let joined_rooms = self
+            .api_client
+            .get_joined_rooms()
+            .await
+            .context("get joined rooms")?;
+        Ok(joined_rooms.joined_rooms)
+    }
     async fn run(mut self, mut terminal: DefaultTerminal) -> anyhow::Result<()> {
         let mut events = crossterm::event::EventStream::new();
         loop {
@@ -50,8 +60,15 @@ async fn main() -> anyhow::Result<()> {
         .map_err(|err| anyhow::anyhow!("set up tracing subscriber: {err}"))?;
     info!("starting up");
     color_eyre::install().map_err(|err| anyhow::anyhow!("set up eyre: {err}"))?;
+
+    let client = Client::builder()
+        // todo, configure headers for server?
+        .build()
+        .context("build reqwest client")?;
+    let api_client = MatrixApiClient::with_client(client);
     let app = App {
         state: String::new(),
+        api_client,
     };
     let terminal = ratatui::init();
 
