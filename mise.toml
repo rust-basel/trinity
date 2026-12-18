@@ -1,0 +1,4 @@
+[tools]
+"cargo:openapi-to-rust" = "latest"
+
+# todo: generate matrix openapi spec as task. Run scripts/dump-openapi.py from https://github.com/matrix-org/matrix-spec/blob/42b1e7091ffdfdbb3ef26f1a9aed5c4ffca58f54/scripts/dump-openapi.py
