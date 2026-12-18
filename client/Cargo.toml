@@ -15,7 +15,7 @@ ratatui-textarea = "0.9.5"
 reqwest = "0.13.5"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
-synapse = {path = "../synapse/"}
+matrix-api = {path = "../matrix-api/"}
 tokio = { version = "1.54.2", features = ["full"] }
 tracing = { version = "0.1.45", features = ["log", "std"], default-features = false }
 tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
