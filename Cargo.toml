@@ -1,0 +1,6 @@
+[workspace]
+members = [
+  "client",
+  "synapse"
+]
+resolver = "3"
