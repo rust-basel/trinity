@@ -1,2 +1,4 @@
 [tools]
 "cargo:openapi-to-rust" = "latest"
+
+# todo: generate matrix openapi spec

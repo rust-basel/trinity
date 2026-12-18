@@ -1,6 +1,6 @@
 [workspace]
 members = [
   "client",
-  "synapse"
+  "matrix-api"
 ]
 resolver = "3"

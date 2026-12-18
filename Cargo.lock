@@ -2373,17 +2373,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sigterm"
-version = "0.3.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfbf0edcb195d591c3b52f19a4a8090c2ab86c26c0cd47786b10cc23fb73e46d"
-dependencies = [
- "tokio",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
 name = "simd_cesu8"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2779,7 +2768,6 @@ dependencies = [
  "bytes",
  "futures-core",
  "futures-sink",
- "futures-util",
  "libc",
  "pin-project-lite",
  "tokio",
@@ -2903,7 +2891,6 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
- "sigterm",
  "synapse",
  "tokio",
  "tracing",
