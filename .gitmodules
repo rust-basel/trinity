@@ -1,3 +1,0 @@
-[submodule "matrix-spec"]
-	path = matrix-spec
-	url = git@github.com:matrix-org/matrix-spec.git
